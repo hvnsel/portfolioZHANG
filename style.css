@@ -434,6 +434,8 @@ footer p { margin: 0; }
   border-radius: 4px;
   background: #fff;
 }
+/* the feature strips carry transparent gutters, so no plate behind them */
+.feat .plot { border: 0; background: none; border-radius: 0; }
 .plotfig .caption { margin: 0.6rem auto 0; }
 
 .eqs { max-width: 46rem; }

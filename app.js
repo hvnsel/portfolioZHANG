@@ -29,11 +29,11 @@
 
   /* --- tabs --- */
 
-  var TABS = ['about', 'research', 'cv'];
+  var TABS = ['research', 'cv', 'about'];
   var links = document.querySelectorAll('.tabs a');
 
   function showTab(name) {
-    if (TABS.indexOf(name) === -1) name = 'about';
+    if (TABS.indexOf(name) === -1) name = 'research';
     for (var i = 0; i < TABS.length; i++) {
       var panel = document.getElementById('panel-' + TABS[i]);
       if (panel) panel.hidden = TABS[i] !== name;
@@ -46,14 +46,22 @@
     }
   }
 
-  function fromHash() {
-    showTab((location.hash || '#about').slice(1));
+  /* the hash carries the tab and, on research, the open project:
+     #research/steering — so a reload comes back where you were */
+  function parseHash() {
+    var parts = (location.hash || '').replace(/^#/, '').split('/');
+    return {
+      tab: TABS.indexOf(parts[0]) === -1 ? 'research' : parts[0],
+      project: parts[1] || null
+    };
   }
 
-  window.addEventListener('hashchange', function () {
-    fromHash();
-    window.scrollTo(0, 0);
-  });
+  function writeHash(tab, project) {
+    var want = '#' + tab + (tab === 'research' && project ? '/' + project : '');
+    if (location.hash !== want && history.replaceState) {
+      history.replaceState(null, '', want);   /* no hashchange, no history spam */
+    }
+  }
 
   /* --- project picker --- */
 
@@ -66,13 +74,36 @@
     }
   }
 
+  function hasProject(id) {
+    if (!select) return false;
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].value === id) return true;
+    }
+    return false;
+  }
+
+  function apply() {
+    var st = parseHash();
+    showTab(st.tab);
+    if (select) {
+      if (st.project && hasProject(st.project)) select.value = st.project;
+      showProject(select.value);
+      writeHash(st.tab, select.value);
+    }
+  }
+
+  window.addEventListener('hashchange', function () {
+    apply();
+    window.scrollTo(0, 0);
+  });
+
   if (select) {
     select.addEventListener('change', function () {
       showProject(select.value);
+      writeHash('research', select.value);
       var picker = select.closest ? select.closest('.picker') : null;
       if (picker && picker.getBoundingClientRect().top < 0) picker.scrollIntoView(true);
     });
-    showProject(select.value);
   }
 
   /* --- video pairs: start together, and replay on demand --- */
@@ -111,5 +142,5 @@
   }
 
   upgradeVideos();
-  fromHash();
+  apply();
 })();

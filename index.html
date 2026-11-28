@@ -13,9 +13,9 @@
   <h1>Hansel Zhang</h1>
   <p class="contact"><a href="mailto:hzhang993@gatech.edu">hzhang993@gatech.edu</a></p>
   <nav class="tabs">
-    <a href="#about" data-tab="about">About</a>
     <a href="#research" data-tab="research">Research</a>
     <a href="#cv" data-tab="cv">CV</a>
+    <a href="#about" data-tab="about">About</a>
   </nav>
 </header>
 
@@ -29,10 +29,10 @@
     physics is messy and the model is never quite right.
   </p>
   <p>
-    That has pulled me across four labs: GPU simulation of deformable terrain, interpretability
-    of vision&ndash;language&ndash;action policies, symbolic recovery of structural dynamics, and
-    multi-agent task allocation. I also build the landing control stack for Georgia Tech
-    Propulsive Landers. I am applying to PhD programs in robotics and autonomy.
+    Four projects across three labs: GPU simulation of deformable terrain, steering a
+    vision&ndash;language&ndash;action policy&rsquo;s attention, finding the features inside one, and
+    symbolic recovery of structural dynamics. I also build the landing control stack for Georgia
+    Tech Propulsive Landers. I am applying to PhD programs in robotics and autonomy.
   </p>
 </section>
 
@@ -654,6 +654,11 @@
             plus a constant. A feature&rsquo;s term is its causal contribution to that action &mdash; not how
             strongly it switched on, but how much it moved what the robot did.
           </p>
+          <p>
+            The approach follows <a href="https://arxiv.org/abs/2603.19183">Swann et al.</a>, who trained
+            sparse autoencoders on &pi;0.5 and found that most features memorise single demonstrations while
+            a smaller set captures general motion primitives. That split is the thing measured here.
+          </p>
         </div>
       </div>
 
@@ -680,7 +685,8 @@
       <div class="block block--stack">
         <p class="note">
           Each strip is eight decisions where one feature contributed most to the action, in two blocks
-          of four, with the main camera above the wrist camera in each block. For &pi;0.5 and MiniVLA
+          of four. Every block has two rows, marked on the left: MAIN is the camera looking at the
+          table, WRIST is the camera on the gripper, both at the same moment. For &pi;0.5 and MiniVLA
           these are the eight strongest decisions overall, and the heading gives how many tasks the
           feature acts across. The OpenVLA sheets are organised by task instead, so those strips take
           the strongest decision in each of eight tasks and carry no task count.
@@ -688,7 +694,7 @@
         <h4 class="feat-group">General</h4>
         <figure class="feat">
           <figcaption class="feat-head">feature 1039 <span>&middot; MiniVLA &middot; 90 tasks</span></figcaption>
-          <img class="plot" src="media/portfolio_vla_features/f1039_minivla_general.png" alt="Feature 1039 on MiniVLA: the eight frames where it contributes most, main camera above and wrist camera below, each one the gripper closing on an object.">
+          <img class="plot" src="media/portfolio_vla_features/f1039_minivla_general.png" alt="Feature 1039 on MiniVLA: the eight frames where it contributes most, rows marked MAIN for the table camera and WRIST for the gripper camera, each one the gripper closing on an object.">
           <p class="caption">Grasping.</p>
         </figure>
         <figure class="feat">
@@ -703,7 +709,7 @@
         </figure>
         <figure class="feat">
           <figcaption class="feat-head">feature 293 <span>&middot; OpenVLA</span></figcaption>
-          <img class="plot" src="media/portfolio_vla_features/f0293_openvla_general.png" alt="Feature 293 on OpenVLA: its strongest frame in each of eight tasks, main camera above the wrist camera in each block.">
+          <img class="plot" src="media/portfolio_vla_features/f0293_openvla_general.png" alt="Feature 293 on OpenVLA: its strongest frame in each of eight tasks, rows marked MAIN and WRIST.">
           <p class="caption">Eight different tasks: a chocolate box, a bottle, a juice carton, a mug, across different tables.</p>
         </figure>
         <figure class="feat">
