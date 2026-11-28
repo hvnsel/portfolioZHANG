@@ -679,17 +679,22 @@
             into ten equal groups puts the most specialist features at one end and the most general at the
             other. Below are examples from each end.
           </p>
+          <p>
+            None of this is hand-labelled. The features, how much each one moves the action, and the
+            ordering from specialist to general all fall out of the policy&rsquo;s own behaviour &mdash;
+            no one decides in advance what any feature is for, or which end of the spectrum it belongs
+            to. The only human step comes afterwards: looking at the frames a feature fires on and
+            judging whether it means anything.
+          </p>
         </div>
       </div>
 
       <div class="block block--stack">
         <p class="note">
-          Each strip is eight decisions where one feature contributed most to the action, in two blocks
-          of four. Every block has two rows, marked on the left: MAIN is the camera looking at the
-          table, WRIST is the camera on the gripper, both at the same moment. For &pi;0.5 and MiniVLA
-          these are the eight strongest decisions overall, and the heading gives how many tasks the
-          feature acts across. The OpenVLA sheets are organised by task instead, so those strips take
-          the strongest decision in each of eight tasks and carry no task count.
+          Each strip is eight frames where the feature fires most strongly, in two blocks of four.
+          Every block has two rows, marked on the left: MAIN is the camera looking at the table, WRIST
+          the camera on the gripper, both at the same moment. Where a heading gives a task count, that
+          is how many different tasks the feature acts across.
         </p>
         <h4 class="feat-group">General</h4>
         <figure class="feat">
