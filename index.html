@@ -135,7 +135,9 @@
             scan around the drum, how far the drum is from the plane, how full the drum is and the
             state of its arm and shroud, and it sets the drive speed, the arm and the shroud. The
             drum can only take soil in so fast, so driving faster pushes soil ahead instead of
-            loading it.
+            loading it. The policy learns to hold a speed the drum can keep up with and to work the
+            shroud as it goes: the shroud sets the angle at which the drum&rsquo;s opening meets the
+            ground, and that angle decides whether soil is cut and loaded or simply shoved forward.
           </p>
         </div>
       </div>
