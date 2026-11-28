@@ -69,8 +69,7 @@
           <p>
             The rover is a two-drum regolith excavator inspired by NASA's RASSOR. Its target here is a
             trench 10.2 m long and 2.4 m wide that steps down 5 cm every 0.8 m to a 3 m floor at 50 cm,
-            nearly the rover's own 0.6 m height. It chose every cut, drive and dump itself, over
-            [N] simulated hours.
+            nearly the rover's own 0.6 m height. It chose every cut, drive and dump itself.
           </p>
           <p>
             50 cm is the deeper of the two jobs a polar base needs: clearing a landing pad means
@@ -86,7 +85,7 @@
             <!-- VIDEO: the whole trench being cut (the 50 cm site run's joined clips) -->
             <video src="media/trench_timelapse.mp4" autoplay muted loop playsinline preload="metadata"></video>
           </div>
-          <figcaption class="caption">The 50 cm trench being cut, at [24]&times; speed.</figcaption>
+          <figcaption class="caption">The 50 cm trench being cut, sped up.</figcaption>
         </figure>
         <figure class="media-row media-row--single">
           <div class="media">
@@ -136,7 +135,7 @@
             scan around the drum, how far the drum is from the plane, how full the drum is and the
             state of its arm and shroud, and it sets the drive speed, the arm and the shroud. The
             drum can only take soil in so fast, so driving faster pushes soil ahead instead of
-            loading it. [One sentence, in your words, on what the policy does about that.]
+            loading it.
           </p>
         </div>
       </div>
@@ -147,12 +146,12 @@
           <h3>Two soil models: one fast enough to train on, one to check against</h3>
           <p>
             Reinforcement learning needs millions of steps, and particle soil is too slow for that:
-            one rover on MPM soil runs at [0.03&ndash;0.06]&times; real time. So the policies train on a
+            one rover on MPM soil runs far slower than real time. So the policies train on a
             soil model I wrote from resistive force theory (RFT). The ground is a 4 cm height grid, and
             the force on every patch of drum, wheel and frame comes from its depth and its direction of
             motion; the drum takes soil in at a limited rate and loose soil slumps to its angle of
             repose. Its force scale is calibrated so the drum meets about the same cutting force as on
-            MPM soil. One rover runs at about real time, and [N] run in parallel for training.
+            MPM soil. One rover runs at about real time, and they run in parallel for training.
           </p>
           <p>
             To check that the dig policy is not just exploiting the simpler soil, I ran it, unchanged,
@@ -308,13 +307,10 @@
       <!-- 7 · LIMITATIONS AND NEXT STEPS -->
       <div class="block block--stack">
         <div class="prose">
-          <h3>Limitations and next steps</h3>
+          <h3>Limitations</h3>
           <p>
             Everything here is in simulation, and neither soil model has been checked against real
-            regolith; the RFT forces are calibrated to MPM, not to measurements. [How the dig policy
-            falls short today, for example how often a pass meets the shape tolerance.] [How often
-            the trench run had to put the rover back on its route after a drive stalled.] Next:
-            [what you would study, tied to the research you want to do in a PhD].
+            regolith; the RFT forces are calibrated to MPM, not to measurements.
           </p>
         </div>
       </div>
@@ -372,6 +368,7 @@
               <video src="media/portfolio_videos_attention_steering/pick_up_the_black_bowl_on_the_wooden_cab_v10248_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
+          <p class="pair-note">[one line]</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -388,6 +385,7 @@
               <video src="media/portfolio_videos_attention_steering/pick_up_the_tomato_sauce_and_place_it_in_v10043_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
+          <p class="pair-note">[one line]</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -404,6 +402,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_plate_v10151_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
+          <p class="pair-note">[one line]</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -420,6 +419,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_stove_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
+          <p class="pair-note">[one line]</p>
         </figure>
         </div>
 
@@ -443,6 +443,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_plate_v02096_x0_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
+          <p class="pair-note">[one line]</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -459,6 +460,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_stove_v02116_x1_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
+          <p class="pair-note">[one line]</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -475,6 +477,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_top_of_the_cabinet_v02138_x1_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
+          <p class="pair-note">[one line]</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -491,6 +494,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_top_of_the_cabinet_v02141_x0_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
+          <p class="pair-note">[one line]</p>
         </figure>
         </div>
         <p class="note">

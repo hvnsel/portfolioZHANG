@@ -497,3 +497,11 @@ footer p { margin: 0; }
 .feat-head span { font-weight: 400; color: var(--muted); }
 
 .feat .caption { margin: 0.5rem 0 0; }
+
+/* the one-line note sits under a pair, not above it */
+.pair-note {
+  margin: 0.6rem 0 0;
+  max-width: 46rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
