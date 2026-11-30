@@ -2,8 +2,8 @@
     <h2>Steering Attention in a Vision&ndash;Language&ndash;Action Model</h2>
     <p class="meta">Trustworthy Robotics Lab <span class="dot">&middot;</span> Advisor: G. Chou <span class="dot">&middot;</span> May 2026 &ndash; present</p>
     <p class="intro">
-      Vision-language-action models see through cameras and follows written instructions. However,
-      they can still reach for the wrong object when its scene is disturbed. We change where the model looks while it runs,
+      Vision&ndash;language&ndash;action models see through cameras and follow written instructions. However,
+      they can still reach for the wrong object when the scene is disturbed. We change where the model looks while it runs,
       with no retraining. Part of its attention is moved onto the object it is supposed to handle.
       Below, the same robot faces the same disturbed scenes, first without steering and then with it.
     </p>
@@ -47,7 +47,7 @@
               <video src="media/portfolio_videos_attention_steering/pick_up_the_black_bowl_on_the_wooden_cab_v10248_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">Unsteered, the robot reached for the wrong bowl. Steered, the robot reaches the correct bowl.</p>
+          <p class="pair-note">Unsteered, the robot reaches for the wrong bowl. Steered, it reaches the correct one.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -64,7 +64,7 @@
               <video src="media/portfolio_videos_attention_steering/pick_up_the_tomato_sauce_and_place_it_in_v10043_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">Unsteered, the robot picked up the incorrect object and placed it in the basket.</p>
+          <p class="pair-note">Unsteered, the robot picks up the wrong object and places it in the basket.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -81,7 +81,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_plate_v10151_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">Unsteered, the robot put the wine on the plate instead of the bowl on the plate.</p>
+          <p class="pair-note">Unsteered, the robot puts the wine on the plate instead of the bowl.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -104,7 +104,7 @@
 
         <h3 class="gallery-title">Shuffled object layouts</h3>
         <p class="gallery-desc">
-          The objects on the table are rearranged. These are layouts the model usually fails.
+          The objects on the table are rearranged. These are layouts the model usually fails on.
         </p>
         <div class="pairs">
                 <figure class="pair">
@@ -156,7 +156,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_top_of_the_cabinet_v02138_x1_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">Steered, it reaches for the bowl but fails to place it on the cabinet. Unsteered, it mistakenly opened the drawer.</p>
+          <p class="pair-note">Steered, it reaches for the bowl but fails to place it on the cabinet. Unsteered, it mistakenly opens the drawer.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -173,12 +173,12 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_top_of_the_cabinet_v02141_x0_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">Steered, it directly grabs the bowl but fails to palce it onthe cabinet.</p>
+          <p class="pair-note">Steered, it directly grabs the bowl but fails to place it on the cabinet.</p>
         </figure>
         </div>
         <p class="note">
-          With steering, the gripper reaches the right object first much more often. In layout perturbations, however,
-          it then usually still fails to finish the task (see the results).
+          With steering, the gripper reaches the right object first much more often. With shuffled layouts, however,
+          it usually still fails to finish the task (see the results).
         </p>
       </div>
 
@@ -233,7 +233,7 @@
         <div class="prose">
           <h3>How it works</h3>
           <ul>
-            <li>The robot model is &pi;0.5, an open vision-language-action model from Physical
+            <li>The robot model is &pi;0.5, an open vision&ndash;language&ndash;action model from Physical
               Intelligence. It looks through two cameras, a main camera and a wrist camera.
               It reads the instruction and outputs arm motions.</li>
             <li>The part of the model that produces the motions uses attention. At every decision,
