@@ -1,0 +1,118 @@
+  <article class="project" id="vla" hidden>
+    <h2>Feature-Level Interpretability of a Vision&ndash;Language&ndash;Action Model</h2>
+    <p class="meta">Trustworthy Robotics Lab <span class="dot">·</span> Advisor: G. Chou <span class="dot">·</span> May 2026 &ndash; present</p>
+    <p class="intro">
+      Vision&ndash;language&ndash;action models will pick up a cup when you ask them to, and nobody
+      can say what inside them decided to close the gripper. I split the policy&rsquo;s internal state
+      into features, measure exactly how much each one moved the action, and sort them by how many
+      different tasks they act across.
+    </p>
+
+    <div class="blocks">
+      <div class="block block--stack">
+        <div class="prose">
+          <h3>How the features are found</h3>
+          <p>
+            The policy is run over the LIBERO robot benchmark in simulation, and at every decision its
+            internal state is recorded at the point where that state is turned into an action. A sparse
+            autoencoder is trained on those states: it learns 2048 features (1792 for MiniVLA) and rewrites
+            each state using only the hundred that respond most strongly to it.
+          </p>
+          <p>
+            The step from the internal state to the action has a few non-linear parts. Fixing each of them at
+            the value it actually took on that decision splits the action exactly into one term per feature,
+            plus a constant. A feature&rsquo;s term is its causal contribution to that action &mdash; not how
+            strongly it switched on, but how much it moved what the robot did.
+          </p>
+          <p>
+            The approach follows <a href="https://arxiv.org/abs/2603.19183">Swann et al.</a>, who trained
+            sparse autoencoders on &pi;0.5 and found that most features memorise single demonstrations while
+            a smaller set captures general motion primitives. That split is the thing measured here.
+          </p>
+        </div>
+      </div>
+
+      <div class="block block--stack">
+        <div class="prose">
+          <h3>Sorting them from specialist to general</h3>
+          <p>
+            Adding a feature&rsquo;s contribution up task by task shows where it matters. Its breadth is the
+            participation ratio of those per-task totals: 1 if everything sits in a single task, and the
+            number of tasks if it is spread evenly. Breadth does not depend on how large the contributions
+            are.
+          </p>
+          <p>
+            On its own, breadth is entangled with two simpler things &mdash; how strong a feature is and how
+            often it fires. A feature that is on almost all the time looks broad for that reason alone. So
+            breadth, strength and firing rate are each turned into ranks, breadth&rsquo;s rank is fitted
+            against the other two, and what is left over is the adjusted breadth. Sorting by it and cutting
+            into ten equal groups puts the most specialist features at one end and the most general at the
+            other. Below are examples from each end.
+          </p>
+          <p>
+            None of this is hand-labelled. The features, how much each one moves the action, and the
+            ordering from specialist to general all fall out of the policy&rsquo;s own behaviour &mdash;
+            no one decides in advance what any feature is for, or which end of the spectrum it belongs
+            to. The only human step comes afterwards: looking at the frames a feature fires on and
+            judging whether it means anything.
+          </p>
+        </div>
+      </div>
+
+      <div class="block block--stack">
+        <p class="note">
+          Each strip is eight frames where the feature fires most strongly, in two blocks of four.
+          Every block has two rows, marked on the left: MAIN is the camera looking at the table, WRIST
+          the camera on the gripper, both at the same moment. Where a heading gives a task count, that
+          is how many different tasks the feature acts across.
+        </p>
+        <h4 class="feat-group">General</h4>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 1039 <span>&middot; MiniVLA &middot; 90 tasks</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f1039_minivla_general.png" alt="Feature 1039 on MiniVLA: the eight frames where it contributes most, rows marked MAIN for the table camera and WRIST for the gripper camera, each one the gripper closing on an object.">
+          <p class="caption">Grasping.</p>
+        </figure>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 197 <span>&middot; &pi;0.5 &middot; 34 tasks</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f0197_pi05_general.png" alt="Feature 197 on pi0.5: its eight strongest frames, the wrist camera showing the gripper closing on a bottle, a juice carton, a wine bottle and a bowl rim.">
+          <p class="caption">Grasping.</p>
+        </figure>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 1245 <span>&middot; &pi;0.5 &middot; 23 tasks</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f1245_pi05_general.png" alt="Feature 1245 on pi0.5: its eight strongest frames, the wrist camera showing the gripper fully closed each time.">
+          <p class="caption">The gripper closed to its fullest extent.</p>
+        </figure>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 293 <span>&middot; OpenVLA</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f0293_openvla_general.png" alt="Feature 293 on OpenVLA: its strongest frame in each of eight tasks, rows marked MAIN and WRIST.">
+          <p class="caption">Eight different tasks: a chocolate box, a bottle, a juice carton, a mug, across different tables.</p>
+        </figure>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 731 <span>&middot; OpenVLA</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f0731_openvla_general.png" alt="Feature 731 on OpenVLA: its strongest frame in each of eight tasks.">
+          <p class="caption">Eight different tasks, each an object carried over the basket.</p>
+        </figure>
+        <h4 class="feat-group">Specialist</h4>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 1271 <span>&middot; &pi;0.5 &middot; 8 tasks</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f1271_pi05_specialist.png" alt="Feature 1271 on pi0.5: its eight strongest frames, all the same red-rimmed plate in one episode.">
+          <p class="caption">One plate, one episode.</p>
+        </figure>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 282 <span>&middot; &pi;0.5 &middot; 4 tasks</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f0282_pi05_specialist.png" alt="Feature 282 on pi0.5: its eight strongest frames, all the same red box carried over a basket in one episode.">
+          <p class="caption">One box over one basket, one episode.</p>
+        </figure>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 928 <span>&middot; OpenVLA</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f0928_openvla_specialist.png" alt="Feature 928 on OpenVLA: its strongest frame in each of eight tasks.">
+          <p class="caption">Bowls and plates in every task it acts on.</p>
+        </figure>
+        <figure class="feat">
+          <figcaption class="feat-head">feature 1251 <span>&middot; OpenVLA</span></figcaption>
+          <img class="plot" src="media/portfolio_vla_features/f1251_openvla_specialist.png" alt="Feature 1251 on OpenVLA: its strongest frame in each of eight tasks.">
+          <p class="caption">Bowls and plates in every task it acts on.</p>
+        </figure>
+      </div>
+    </div>
+  </article>
