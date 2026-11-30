@@ -2,10 +2,10 @@
     <h2>Lunar Rover Excavation</h2>
     <p class="meta">Aerospace Systems Design Laboratory <span class="dot">·</span> Advisor: J. McNabb <span class="dot">·</span> May 2026 &ndash; present</p>
     <p class="intro">
-      A lunar base needs trenches and level ground, dug by machines that cannot be driven by hand
-      from Earth. I built a simulated excavation rover that takes a target shape and digs it end to
-      end: a planner decides what to cut next from the measured ground, and two policies trained
-      with reinforcement learning drive the rover and work its digging drum.
+      A lunar base requires preparation before meaningful infrastructure can be built. This requires machines 
+      for digging trenches and leveling ground. I built a simulated rover that takes a target shape and digs it. 
+      It uses an overarching planner algorithm that decides what to dig. Two policies trained with reinforcement learning
+      are used for navigation and digging tasks respectively.
     </p>
 
     <div class="blocks">
@@ -17,15 +17,15 @@
           <p>
             The rover is a two-drum regolith excavator inspired by NASA's RASSOR. Its target here is a
             trench 10.2 m long and 2.4 m wide that steps down 5 cm every 0.8 m to a 3 m floor at 50 cm,
-            nearly the rover's own 0.6 m height. It chose every cut, drive and dump itself.
+            nearly the rover's own 0.6 m height. It chose every cut, drive and dump itself. 
           </p>
           <p>
-            50 cm is the deeper of the two jobs a polar base needs: clearing a landing pad means
+            The key choice is a depth of 50 cm. Clearing a landing pad means
             stripping <a href="https://arxiv.org/abs/2001.04261">30&ndash;50 cm</a> of loose material
-            so the plume cannot throw it, and polar ice sits under up to
-            <a href="https://doi.org/10.1126/science.281.5382.1496">40 cm</a> of dry regolith. It goes
-            down as a staircase because the rover drives to the face and back out to dump &mdash; a
-            vertical-walled pit strands a 0.6 m machine on the rim.
+            so the plume cannot throw it. Furthermore, polar ice sits under up to
+            <a href="https://doi.org/10.1126/science.281.5382.1496">40 cm</a> of dry regolith. We dig a very 
+            gentle slope in order to allow the rover to drive in and out of the trench. This prevents the 0.6 m tall rover
+            from being stuck in a trench that reaches 50 cm in depth.
           </p>
         </div>
         <figure class="media-row media-row--single">
@@ -56,13 +56,10 @@
         <div class="prose">
           <h3>How it works</h3>
           <p>
-            The work is split by timescale. Before every cut, an excavation planner reads the measured
-            ground and picks which lane to cut next, which way along it and how deep, keeping a staircase
-            the rover can drive down and looking ahead so the whole site can be finished. A task sequencer
-            turns that cut into overlapping dig passes, routes around the site and trips to a spoil pile.
+            Before every cut, an excavation planner reads the measured
+            ground and picks where to dig and how deep to dig. It also decides when to dump collected regolith into spoil piles.
             Two learned skills do the physical work: a navigation policy drives the routes and a dig
-            policy cuts each pass. After every cut the ground is measured again and the planner picks
-            the next one.
+            policy cuts each pass. After every cut the ground is measured again and the planner decides what to do next.
           </p>
         </div>
         <figure class="media-row media-row--single">
@@ -81,10 +78,10 @@
             The dig policy is given a cut plane, 3 to 8 cm deep and sloping up to about 6&deg;, and
             has to bring the ground down to it in one 0.6 m pass. It sees a 2.0 &times; 1.6 m height
             scan around the drum, how far the drum is from the plane, how full the drum is and the
-            state of its arm and shroud, and it sets the drive speed, the arm and the shroud. The
+            state of its arm and shroud. For its actions, it sets the drive speed, the arm and the shroud. The
             drum can only take soil in so fast, so driving faster pushes soil ahead instead of
-            loading it. The policy learns to hold a speed the drum can keep up with and to work the
-            shroud as it goes: the shroud sets the angle at which the drum&rsquo;s opening meets the
+            loading it. The policy learns to hold a speed the drum can keep up with and the appropriate angle of the
+            shroud. The shroud sets the angle at which the drum&rsquo;s opening meets the
             ground, and that angle decides whether soil is cut and loaded or simply shoved forward.
           </p>
         </div>
@@ -96,17 +93,16 @@
           <h3>Two soil models: one fast enough to train on, one to check against</h3>
           <p>
             Reinforcement learning needs millions of steps, and particle soil is too slow for that:
-            one rover on MPM soil runs far slower than real time. So the policies train on a
-            soil model I wrote from resistive force theory (RFT). The ground is a 4 cm height grid, and
+            one rover on MPM soil runs far slower than real time. Therefore, the policies train on a
+            soil model I wrote using resistive force theory (RFT). The ground is a 4 cm height grid, and
             the force on every patch of drum, wheel and frame comes from its depth and its direction of
-            motion; the drum takes soil in at a limited rate and loose soil slumps to its angle of
-            repose. Its force scale is calibrated so the drum meets about the same cutting force as on
-            MPM soil. One rover runs at about real time, and they run in parallel for training.
+            motion.
           </p>
           <p>
-            To check that the dig policy is not just exploiting the simpler soil, I ran it, unchanged,
+            To validate the policy, I ran it, unchanged,
             on particle soil it never saw: Newton's implicit MPM, 240,000 particles 2 cm apart. It
-            finishes the same 5 cm pass, about 1.7&times; slower: 19 s against 11 s.
+            finishes the same 5 cm pass, about 1.7&times; slower: 19 s against 11 s. Further parameter tuning is required 
+            to make sure the soil models are consistent with each other.
           </p>
         </div>
         <figure class="media-row">

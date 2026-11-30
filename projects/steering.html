@@ -2,9 +2,9 @@
     <h2>Steering Attention in a Vision&ndash;Language&ndash;Action Model</h2>
     <p class="meta">Trustworthy Robotics Lab <span class="dot">&middot;</span> Advisor: G. Chou <span class="dot">&middot;</span> May 2026 &ndash; present</p>
     <p class="intro">
-      A robot model that sees through cameras and follows written instructions can still reach for
-      the wrong object when its scene is disturbed. We change where the model looks while it runs,
-      with no retraining: part of its attention is moved onto the object it is supposed to handle.
+      Vision-language-action models see through cameras and follows written instructions. However,
+      they can still reach for the wrong object when its scene is disturbed. We change where the model looks while it runs,
+      with no retraining. Part of its attention is moved onto the object it is supposed to handle.
       Below, the same robot faces the same disturbed scenes, first without steering and then with it.
     </p>
 
@@ -13,7 +13,7 @@
       <div class="block block--stack">
         <div class="prose">
           <p>
-            Each pair shows the same scene, starting position and randomness. Above: the model as it
+            Each pair shows the same scene, starting position and random seed. Above: the model as it
             is. Below: the same model with attention steering. These are examples where steering
             changed what the robot did.
           </p>
@@ -47,7 +47,7 @@
               <video src="media/portfolio_videos_attention_steering/pick_up_the_black_bowl_on_the_wooden_cab_v10248_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">[one line]</p>
+          <p class="pair-note">Unsteered, the robot reached for the wrong bowl. Steered, the robot reaches the correct bowl.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -64,7 +64,7 @@
               <video src="media/portfolio_videos_attention_steering/pick_up_the_tomato_sauce_and_place_it_in_v10043_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">[one line]</p>
+          <p class="pair-note">Unsteered, the robot picked up the incorrect object and placed it in the basket.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -81,7 +81,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_plate_v10151_x0_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">[one line]</p>
+          <p class="pair-note">Unsteered, the robot put the wine on the plate instead of the bowl on the plate.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -98,7 +98,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_stove_ok_rsi_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">[one line]</p>
+          <p class="pair-note">Unsteered, the robot never reaches the bowl. Steered, it reaches the bowl and places it on the stove.</p>
         </figure>
         </div>
 
@@ -122,7 +122,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_plate_v02096_x0_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">[one line]</p>
+          <p class="pair-note">Steered, it now directly reaches for the bowl but fails to grab it.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -139,7 +139,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_the_stove_v02116_x1_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">[one line]</p>
+          <p class="pair-note">Steered, it now directly reaches for the bowl but fails to grab it.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -156,7 +156,7 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_top_of_the_cabinet_v02138_x1_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">[one line]</p>
+          <p class="pair-note">Steered, it reaches for the bowl but fails to place it on the cabinet. Unsteered, it mistakenly opened the drawer.</p>
         </figure>
                 <figure class="pair">
           <figcaption class="caption">
@@ -173,11 +173,11 @@
               <video src="media/portfolio_videos_attention_steering/put_the_bowl_on_top_of_the_cabinet_v02141_x0_FAIL_lp_s.mp4" autoplay muted loop playsinline preload="metadata"></video>
             </div>
           </div>
-          <p class="pair-note">[one line]</p>
+          <p class="pair-note">Steered, it directly grabs the bowl but fails to palce it onthe cabinet.</p>
         </figure>
         </div>
         <p class="note">
-          With steering, the gripper reaches the right object first much more often. In these layouts
+          With steering, the gripper reaches the right object first much more often. In layout perturbations, however,
           it then usually still fails to finish the task (see the results).
         </p>
       </div>
@@ -289,23 +289,6 @@
             within what chance alone produces.
           </figcaption>
         </figure>
-      </div>
-
-      <div class="block block--stack">
-        <div class="prose">
-          <h3>Limitations</h3>
-          <ul>
-            <li>The steering is told where the object is by the simulator. A real robot would have to
-              find the object itself.</li>
-            <li>The success gain is modest, and it was found for one disturbance (hard starting poses)
-              at its two hardest levels. On shuffled layouts, task success did not change. In an
-              exploratory test with blurred cameras, steering had no effect.</li>
-            <li>The starting-pose disturbance came out milder than the benchmark describes. When a
-              scene is loaded, the arm is reset to its usual pose and only moves partway toward the
-              disturbed pose before the model starts. This is the same with and without steering.</li>
-            <li>All results are in simulation.</li>
-          </ul>
-        </div>
       </div>
 
     </div>
