@@ -2,11 +2,11 @@
     <h2>Feature-Level Interpretability of a Vision&ndash;Language&ndash;Action Model</h2>
     <p class="meta">Trustworthy Robotics Lab <span class="dot">·</span> Advisor: G. Chou <span class="dot">·</span> May 2026 &ndash; present</p>
     <p class="intro">
-      Vision&ndash;language&ndash;action models will pick up a cup when you ask them to. However, being commonly
-      referred to as black-boxes, they are not readily interpretable to us. I split the policy&rsquo;s internal state
+      Vision&ndash;language&ndash;action models will pick up a cup when you ask them to. However, they are commonly
+      called black boxes, because what happens inside them is not readily interpretable. I split the policy&rsquo;s internal state
       into features, measure exactly how much each one moved the action, and sort them by how many
       different tasks they act across. This creates a spectrum of specialist and general features. Specialist features
-      are found to be tied to specific tasks or moments. General features are found tied to multiple tasks and multiple moments.
+      are found to be tied to specific tasks or moments. General features are tied to multiple tasks and multiple moments.
     </p>
 
     <div class="blocks">
@@ -21,13 +21,13 @@
           </p>
           <p>
             The step from the internal state to the action has a few non-linear parts. Fixing each of them at
-            the value it actually took on that decision splits the action exactly into linear combinations of feature vectors.
+            the value it actually took on that decision splits the action exactly into a linear combination of feature vectors.
             A feature&rsquo;s term is its causal contribution to that action &mdash; not how
             strongly it switched on, but how much it moved what the robot did.
           </p>
           <p>
             The approach follows <a href="https://arxiv.org/abs/2603.19183">Swann et al.</a>, who trained
-            sparse autoencoders on &pi;0.5 and found that most features memorise single demonstrations while
+            sparse autoencoders on &pi;0.5 and found that most features memorize single demonstrations while
             a smaller set captures general motion primitives. That split is the thing measured here.
           </p>
         </div>
@@ -50,9 +50,9 @@
             other. Below are examples from each end.
           </p>
           <p>
-            None of this is hand-labelled. The entire pipeline for sorting these features was completely automated.
-            The only human step comes afterwards where we look at the frames a feature fires on and judge whether it means anything
-            to humans. For example a general feature can be tied to something like "grasping". 
+            None of this is hand-labeled. The entire pipeline for sorting these features was completely automated.
+            The only human step comes afterwards, when we look at the frames a feature fires on and judge whether it means anything
+            to humans. For example, a general feature can be tied to something like &ldquo;grasping&rdquo;.
           </p>
         </div>
       </div>

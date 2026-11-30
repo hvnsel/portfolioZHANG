@@ -2,8 +2,8 @@
     <h2>Lunar Rover Excavation</h2>
     <p class="meta">Aerospace Systems Design Laboratory <span class="dot">·</span> Advisor: J. McNabb <span class="dot">·</span> May 2026 &ndash; present</p>
     <p class="intro">
-      A lunar base requires preparation before meaningful infrastructure can be built. This requires machines 
-      for digging trenches and leveling ground. I built a simulated rover that takes a target shape and digs it. 
+      A lunar base requires preparation before meaningful infrastructure can be built, which means machines
+      for digging trenches and leveling ground. I built a simulated rover that takes a target shape and digs it.
       It uses an overarching planner algorithm that decides what to dig. Two policies trained with reinforcement learning
       are used for navigation and digging tasks respectively.
     </p>
@@ -15,17 +15,17 @@
         <div class="prose">
           <h3>A 50 cm trench, dug end to end</h3>
           <p>
-            The rover is a two-drum regolith excavator inspired by NASA's RASSOR. Its target here is a
+            The rover is a two-drum regolith excavator inspired by NASA&rsquo;s RASSOR. Its target here is a
             trench 10.2 m long and 2.4 m wide that steps down 5 cm every 0.8 m to a 3 m floor at 50 cm,
-            nearly the rover's own 0.6 m height. It chose every cut, drive and dump itself. 
+            nearly the rover&rsquo;s own 0.6 m height. It chose every cut, drive and dump itself.
           </p>
           <p>
             The key choice is a depth of 50 cm. Clearing a landing pad means
             stripping <a href="https://arxiv.org/abs/2001.04261">30&ndash;50 cm</a> of loose material
             so the plume cannot throw it. Furthermore, polar ice sits under up to
-            <a href="https://doi.org/10.1126/science.281.5382.1496">40 cm</a> of dry regolith. We dig a very 
+            <a href="https://doi.org/10.1126/science.281.5382.1496">40 cm</a> of dry regolith. We dig a very
             gentle slope in order to allow the rover to drive in and out of the trench. This prevents the 0.6 m tall rover
-            from being stuck in a trench that reaches 50 cm in depth.
+            from getting stuck in a trench that reaches 50 cm in depth.
           </p>
         </div>
         <figure class="media-row media-row--single">
@@ -57,7 +57,7 @@
           <h3>How it works</h3>
           <p>
             Before every cut, an excavation planner reads the measured
-            ground and picks where to dig and how deep to dig. It also decides when to dump collected regolith into spoil piles.
+            ground and picks where to dig and how deep. It also decides when to dump collected regolith into spoil piles.
             Two learned skills do the physical work: a navigation policy drives the routes and a dig
             policy cuts each pass. After every cut the ground is measured again and the planner decides what to do next.
           </p>
@@ -100,8 +100,8 @@
           </p>
           <p>
             To validate the policy, I ran it, unchanged,
-            on particle soil it never saw: Newton's implicit MPM, 240,000 particles 2 cm apart. It
-            finishes the same 5 cm pass, about 1.7&times; slower: 19 s against 11 s. Further parameter tuning is required 
+            on particle soil it never saw: Newton&rsquo;s implicit MPM, 240,000 particles 2 cm apart. It
+            finishes the same 5 cm pass, about 1.7&times; slower: 19 s against 11 s. Further parameter tuning is required
             to make sure the soil models are consistent with each other.
           </p>
         </div>
@@ -123,13 +123,13 @@
         <div class="prose">
           <h3>The drive skill: navigation</h3>
           <p>
-            Navigation is split in two parts. A cost-map planner computes a
+            Navigation is split into two parts. A cost-map planner computes a
             cost-to-goal field over the terrain heights at the start of each episode, and a
             reinforcement learning policy, trained with PPO, follows the path traced from that field
             by commanding wheel speed and steering.
           </p>
           <p>
-            This policy was first tested on six hand-built courses, each built around one kind of obstacle.
+            This policy was first tested on six hand-built courses, each centered on one kind of obstacle.
           </p>
         </div>
 
@@ -162,8 +162,8 @@
         <div class="prose">
           <p>
             The same policy on randomly generated terrain, with a new start and goal in each episode. The green markers
-            are only visual markers and cannot physically interact with the rover. The terrain is not flat, as it has some small
-            undulations, and obstacles like craters and boulders.
+            are visual only and cannot physically interact with the rover. The terrain is not flat: it has small
+            undulations and obstacles like craters and boulders.
           </p>
         </div>
 
